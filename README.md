@@ -47,15 +47,6 @@ Dataset utama yang digunakan adalah **Traffic Sign in Indonesia Detection** yang
 Kelas yang tersedia mencakup berbagai jenis rambu, antara lain larangan parkir, larangan berhenti, larangan masuk, larangan mendahului, larangan putar balik, rambu peringatan, rambu persimpangan, penyeberangan, lampu lalu lintas, jalur sepeda, tempat parkir, rumah sakit, SPBU, serta berbagai rambu perintah dan petunjuk.
 
 ### Informasi Dataset Version 3
-
-Dataset Version 3 yang tersedia di Roboflow memiliki pembagian data sebagai berikut:
-| Split | Jumlah | Persentase |
-|---|---:|---:|
-| Train | 9.762 | 88% |
-| Validation | 929 | 8% |
-| Test | 466 | 4% |
-| Total | 11.157 | 100% |
-
 Dataset original berjumlah 4.649 gambar, sedangkan versi 3 berjumlah 11.157 gambar setelah proses preprocessing dan augmentasi. Preprocessing yang diterapkan mencakup auto-orient dan resize menjadi 640 × 640 piksel. Augmentasi mencakup variasi brightness, blur, dan noise.
 
 ### Rencana Persiapan Data

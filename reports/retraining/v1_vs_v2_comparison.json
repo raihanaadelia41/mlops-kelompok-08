@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-07T17:49:04.371601+00:00",
+  "dataset_validation": {
+    "train": {
+      "num_images": 350,
+      "missing_labels_count": 0,
+      "invalid_label_files_count": 0,
+      "total_valid_boxes": 358,
+      "is_valid": true
+    },
+    "val": {
+      "num_images": 100,
+      "missing_labels_count": 0,
+      "invalid_label_files_count": 0,
+      "total_valid_boxes": 104,
+      "is_valid": true
+    }
+  },
+  "v1_weights": "/content/mlops-kelompok-08/models/champion_best.pt",
+  "v2_weights": "/content/mlops-kelompok-08/runs/detect/runs/retrain/yolov11_v2/weights/best.pt",
+  "comparison": {
+    "v1": {
+      "mAP50": 0.9418628767638669,
+      "mAP50-95": 0.9002539896846826,
+      "Precision": 0.9241809660097917,
+      "Recall": 0.8882702169504818,
+      "inference_time_ms": 19.605275466650102
+    },
+    "v2": {
+      "mAP50": 0.8632430485087552,
+      "mAP50-95": 0.8005983371612323,
+      "Precision": 0.779130282171811,
+      "Recall": 0.8194372474075027,
+      "inference_time_ms": 15.74303150009655
+    }
+  },
+  "promote_v2_to_champion": false,
+  "decision_reasons": [
+    "mAP50 v2 (0.8632) lebih rendah dari batas delta (-0.0100) dibanding v1 (0.9419)",
+    "Recall v2 turun 0.0688 (> 0.0200): v1=0.8883 -> v2=0.8194"
+  ],
+  "registry_action": "Alias 'champion' dipertahankan pada model v1."
+}

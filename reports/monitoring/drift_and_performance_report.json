@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-12-07T17:37:18.563483+00:00",
+  "data_context": "simulated_new_batch_not_in_training",
+  "dataset_counts": {
+    "reference_train_like_images": 100,
+    "simulated_new_batch_images": 50
+  },
+  "input_characteristics_summary": {
+    "reference": {
+      "img_width": {
+        "mean": 640.0,
+        "std": 0.0
+      },
+      "img_height": {
+        "mean": 640.0,
+        "std": 0.0
+      },
+      "brightness": {
+        "mean": 0.3809,
+        "std": 0.1529
+      },
+      "contrast": {
+        "mean": 0.2352,
+        "std": 0.0522
+      }
+    },
+    "simulated_batch": {
+      "img_width": {
+        "mean": 640.0,
+        "std": 0.0
+      },
+      "img_height": {
+        "mean": 640.0,
+        "std": 0.0
+      },
+      "brightness": {
+        "mean": 0.478,
+        "std": 0.0821
+      },
+      "contrast": {
+        "mean": 0.2539,
+        "std": 0.0384
+      }
+    }
+  },
+  "psi_scores": {
+    "img_width": 0.0,
+    "img_height": 0.0,
+    "aspect_ratio": 0.0,
+    "brightness": 3.9087,
+    "contrast": 1.3333,
+    "bbox_area_norm": 0.3547,
+    "objects_per_image": 0.0
+  },
+  "model_inference_on_simulated_batch": null,
+  "evaluation_metrics": {
+    "baseline_recall": null,
+    "current_recall": null,
+    "current_map50_95": null
+  },
+  "retraining_rules": {
+    "psi_threshold": 0.2,
+    "max_recall_drop": 0.05,
+    "min_map50_95": 0.7
+  },
+  "retraining_triggered": true,
+  "trigger_reasons": [
+    "PSI > 0.20 terdeteksi pada fitur: {'brightness': 3.9087, 'contrast': 1.3333, 'bbox_area_norm': 0.3547}"
+  ],
+  "evidently_report_path": null
+}

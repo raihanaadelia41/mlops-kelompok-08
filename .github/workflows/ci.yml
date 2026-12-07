@@ -18,30 +18,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install system dependencies for OpenCV/Pillow
+      - name: Install system dependencies for OpenCV and Pillow
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0
 
-      - name: Install Python dependencies and dev tools
+      - name: Install Python dependencies and test tools
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest ruff httpx
 
-      - name: Lint (Ruff)
+      - name: Lint with Ruff
         run: |
           ruff check src api tests
 
-      - name: Unit test (validation & preprocessing)
+      - name: Unit test validation and preprocessing
         run: |
           pytest tests/test_unit.py -v
 
-      - name: Model test (output shape, confidence, prediction)
+      - name: Model test output shape and confidence
         run: |
           pytest tests/test_model.py -v
 
-      - name: API test (/health 200 & invalid input 422)
+      - name: API test health 200 and invalid input 422
         run: |
           pytest tests/test_api.py -v
 
@@ -52,15 +52,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare placeholder weights if not present in repo
+      - name: Set up Python 3.11 for placeholder weights check
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ultralytics if placeholder weights are needed
         run: |
           mkdir -p models
           if [ ! -f models/champion_best.pt ]; then
-            python3 - <<'PY'
-from ultralytics import YOLO
-YOLO("yolov8n.pt").save("models/champion_best.pt")
-print("Created placeholder models/champion_best.pt for CI docker build check")
-PY
+            pip install --no-cache-dir ultralytics
+            python -c "from ultralytics import YOLO; YOLO('yolov8n.pt').save('models/champion_best.pt')"
           fi
 
       - name: Set up Docker Buildx

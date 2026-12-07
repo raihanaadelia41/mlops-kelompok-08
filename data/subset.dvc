@@ -1,0 +1,6 @@
+outs:
+- md5: ee1fc7483de8d9a7f1baa9acaecea79d.dir
+  size: 40692776
+  nfiles: 1005
+  hash: md5
+  path: subset

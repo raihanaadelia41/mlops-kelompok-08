@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Indonesian Traffic Sign Detection API",
     version="1.0.0",
-    description="FastAPI service untuk deteksi 30 kelas rambu lalu lintas menggunakan model champion YOLOv8s.",
+    description="FastAPI service deteksi 30 kelas rambu lalu lintas (model champion YOLOv8s).",
     lifespan=lifespan,
 )
 

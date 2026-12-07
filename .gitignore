@@ -1,0 +1,6 @@
+
+# Artefak bobot & log runtime API
+models/*.pt
+logs/*.csv
+__pycache__/
+api/__pycache__/

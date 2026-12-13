@@ -1,5 +1,5 @@
-split,images,labels,validation_status
-train,278,278,VALID
-valid,84,84,VALID
-test,39,39,VALID
-batch_new,99,99,VALID
+split,images,labels,annotations,missing_labels,orphan_labels,validation_status
+train,278,278,288,0,0,VALID
+valid,84,84,86,0,0,VALID
+test,39,39,41,0,0,VALID
+batch_new,99,99,102,0,0,VALID

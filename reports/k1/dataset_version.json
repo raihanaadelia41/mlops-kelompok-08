@@ -1,11 +1,18 @@
 {
-    "dataset_version": "v1",
-    "sha256": "cc6b58de18ebb234aaba585788e8e6abac2b5dfd4c6ab3796c30336f9e2f8f71",
+    "dataset_version": "v2",
+    "source": "Roboflow Universe",
+    "workspace": "putri-mawaring-wening-lwwcx",
+    "project": "traffic-sign-indonesia-detection",
+    "roboflow_version": 3,
     "random_state": 42,
+    "sampling_unit": "source_group",
+    "sampling_method": "multilabel_stratification",
+    "manifest_sha256": "7a7fb9f7d3d948f11d201dae5f1db037ba094a96be835de6eb10657fd4bd2df9",
     "split_counts": {
-        "train": 278,
-        "valid": 84,
-        "test": 39,
-        "batch_new": 99
-    }
+        "train": 284,
+        "batch_new": 91,
+        "valid": 86,
+        "test": 39
+    },
+    "validation_status": "VALID"
 }

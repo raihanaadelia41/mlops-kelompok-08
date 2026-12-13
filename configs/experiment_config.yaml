@@ -1,0 +1,47 @@
+
+project:
+  name: traffic-sign-indonesia-mlops
+  stage: K2-experiment-tracking
+
+dataset:
+  version: v2
+  config: configs/k2_data.yaml
+  manifest: data/processed_v2/manifest.json
+  batch_new_excluded: true
+
+experiment:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: K2-Experiment-Tracking
+  random_state: 42
+  minimum_runs: 10
+
+training:
+  device: cpu
+  epochs: 10
+  image_size: 320
+  batch_size: 8
+  workers: 0
+  patience: 5
+  pretrained: true
+
+models:
+  - yolov8n.pt
+  - yolov8s.pt
+  - yolo11n.pt
+
+evaluation:
+  metrics:
+    - precision
+    - recall
+    - mAP50
+    - mAP50-95
+  artifacts:
+    - results.png
+    - confusion_matrix.png
+    - PR_curve.png
+    - F1_curve.png
+
+output:
+  directory: reports/k2
+  save_plots: true
+  save_metrics: true

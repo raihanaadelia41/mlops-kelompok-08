@@ -15,25 +15,28 @@ representasi kelas pada setiap subset.
 
 ## Pembagian Dataset
 
-| Subset | Jumlah Gambar |
-|---|---:|
-| Train | 278 |
-| Validation | 84 |
-| Test | 39 |
-| Batch New | 99 |
-| **Total** | **500** |
+Pemilihan dilakukan berdasarkan 500 source group dengan pembagian target
+278 train, 99 batch_new, 84 validation, dan 39 test.
 
-Jumlah aktual dipertahankan sesuai hasil proses sampling dan stratifikasi.
+Jumlah gambar aktual setelah pemilihan kelompok adalah:
+
+| Subset | Source Group | Gambar Aktual |
+|---|---:|---:|
+| Train | 278 | 284 |
+| Validation | 84 | 86 |
+| Test | 39 | 39 |
+| Batch New | 99 | 91 |
+| **Total** | **500** | **500** |
 
 ## Simulasi Batch Baru
-Sebanyak 99 gambar dipisahkan sebagai `batch_new` dan tidak digunakan
-dalam training, validation, maupun test. Subset ini disiapkan sebagai
-simulasi data masuk baru untuk tahapan monitoring dan evaluasi lanjutan
-pada K6-K7.
+Subset `batch_new` digunakan sebagai simulasi data masuk baru dan
+tidak digunakan dalam training, validation, maupun test.
+Subset ini terdiri atas 91 gambar aktual dan disiapkan untuk
+tahapan monitoring serta evaluasi lanjutan pada K6-K7.
 
 ## Versioning dan Validasi
 - Dataset mentah dan hasil pemrosesan dikelola menggunakan DVC.
-- Metadata versi dan SHA-256 dicatat pada `reports/k1/dataset_version.json`.
+- Metadata versi dan SHA-256 manifest dicatat pada `reports/k1/dataset_version.json`.
 - Hasil validasi dicatat pada `reports/k1/validation_report.csv`
   dan `reports/k1/validation_report.json`.
 - Validasi mencakup kesesuaian jumlah gambar dan label, format anotasi YOLO,

@@ -1,3 +1,4 @@
+
 project:
   name: traffic-sign-indonesia-mlops
   stage: K1-data-versioning
@@ -23,12 +24,12 @@ split:
   test: 0.10
   random_state: 42
   actual_counts:
-    train: 278
-    valid: 84
+    train: 284
+    valid: 86
     test: 39
-    batch_new: 99
+    batch_new: 91
 
 storage:
-  raw_dir: data/raw
-  processed_dir: data/processed
+  raw_dir: data/raw_download_v3
+  processed_dir: data/processed_v2
   report_dir: reports/k1

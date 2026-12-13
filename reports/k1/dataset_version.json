@@ -1,0 +1,11 @@
+{
+    "dataset_version": "v1",
+    "sha256": "cc6b58de18ebb234aaba585788e8e6abac2b5dfd4c6ab3796c30336f9e2f8f71",
+    "random_state": 42,
+    "split_counts": {
+        "train": 278,
+        "valid": 84,
+        "test": 39,
+        "batch_new": 99
+    }
+}

@@ -1,0 +1,27 @@
+project:
+  name: traffic-sign-indonesia-mlops
+  stage: K1-data-versioning
+
+dataset:
+  name: Traffic Sign in Indonesia Detection
+  source: Roboflow Universe
+  workspace: putri-mawaring-wening-lwwcx
+  project: traffic-sign-in-indonesia-detection
+  version: 3
+  task: object-detection
+  expected_classes: 30
+
+sampling:
+  total_images: 500
+  random_state: 42
+
+split:
+  train: 0.70
+  val: 0.20
+  test: 0.10
+  random_state: 42
+
+storage:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  report_dir: reports/k1

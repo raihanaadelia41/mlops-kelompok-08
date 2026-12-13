@@ -1,0 +1,33 @@
+{
+    "dataset": "Traffic Sign in Indonesia Detection",
+    "total_images": 500,
+    "total_labels": 500,
+    "random_state": 42,
+    "validation": "PASSED",
+    "splits": [
+        {
+            "split": "train",
+            "images": 278,
+            "labels": 278,
+            "validation_status": "VALID"
+        },
+        {
+            "split": "valid",
+            "images": 84,
+            "labels": 84,
+            "validation_status": "VALID"
+        },
+        {
+            "split": "test",
+            "images": 39,
+            "labels": 39,
+            "validation_status": "VALID"
+        },
+        {
+            "split": "batch_new",
+            "images": 99,
+            "labels": 99,
+            "validation_status": "VALID"
+        }
+    ]
+}

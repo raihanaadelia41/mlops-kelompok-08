@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Dataset
+data/raw/
+data/processed/
+data/batch_new/
+
+# DVC cache
+.dvc/cache/
+
+# Credentials and secrets
+.env
+*.pem
+*.key
+
+# Experiment outputs
+runs/
+wandb/
+mlruns/
+
+# Temporary files
+*.log
+.DS_Store

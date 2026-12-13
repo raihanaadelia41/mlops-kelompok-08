@@ -1,0 +1,4 @@
+[core]
+    remote = storage
+['remote "storage"']
+    url = /content/drive/MyDrive/mlops-kelompok-08/dvc-storage

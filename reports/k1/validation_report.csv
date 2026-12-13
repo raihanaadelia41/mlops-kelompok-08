@@ -1,0 +1,5 @@
+split,images,labels,validation_status
+train,278,278,VALID
+valid,84,84,VALID
+test,39,39,VALID
+batch_new,99,99,VALID

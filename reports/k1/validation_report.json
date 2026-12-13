@@ -1,0 +1,42 @@
+[
+    {
+        "split": "train",
+        "images": 278,
+        "labels": 278,
+        "annotations": 288,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "validation_status": "VALID",
+        "errors": []
+    },
+    {
+        "split": "valid",
+        "images": 84,
+        "labels": 84,
+        "annotations": 86,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "validation_status": "VALID",
+        "errors": []
+    },
+    {
+        "split": "test",
+        "images": 39,
+        "labels": 39,
+        "annotations": 41,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "validation_status": "VALID",
+        "errors": []
+    },
+    {
+        "split": "batch_new",
+        "images": 99,
+        "labels": 99,
+        "annotations": 102,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "validation_status": "VALID",
+        "errors": []
+    }
+]

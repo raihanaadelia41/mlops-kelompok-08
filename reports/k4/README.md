@@ -14,6 +14,36 @@ Komponen yang digunakan:
 - Ultralytics YOLO untuk inferensi model.
 - Docker untuk containerisasi.
 - Docker Compose untuk menjalankan layanan.
+- JSONL untuk menyimpan log request.
+
+Informasi model:
+- Nama: TrafficSignDetector
+- Alias: champion
+- Versi: 1
+- File bobot: models/champion/best.pt
+
+File bobot merupakan salinan model champion yang diekspor dari MLflow Registry. Container memuat file bobot tersebut secara langsung.
+
+## 3. Menjalankan Layanan
+
+Build dan jalankan container:
+
+    docker compose up --build -d
+
+Periksa container:
+
+    docker ps
+
+Lihat log layanan:
+
+    docker compose logs -f
+
+Hentikan layanan:
+
+    docker compose down
+
+API berjalan pada port 8000.
+
 - JSONL untuk menyimpan log prediksi.
 
 Model yang digunakan:
@@ -63,6 +93,7 @@ Respons:
 
 ### POST /predict
 
+Digunakan untuk melakukan deteksi objek pada gambar dengan input berformat Base64.
 Melakukan deteksi objek pada gambar yang dikirim dalam format Base64.
 
 Format input:
@@ -89,6 +120,7 @@ Contoh mengirim request:
     -d @request.json
 
 Respons prediksi memuat:
+- Nama, alias, dan versi model.
 - Nama model, alias, dan versi.
 - ID kelas objek.
 - Nama kelas objek.
@@ -96,9 +128,13 @@ Respons prediksi memuat:
 - Bounding box.
 - Total deteksi.
 
-Input yang tidak memenuhi validasi Pydantic akan ditolak dengan HTTP 422.
+Kode HTTP yang digunakan:
+- 200: prediksi berhasil.
+- 400: gambar atau Base64 tidak valid.
+- 422: input JSON tidak memenuhi validasi.
+- 500: terjadi kesalahan saat prediksi.
 
-Dokumentasi interaktif tersedia pada:
+Dokumentasi interaktif tersedia melalui:
 
     http://localhost:8000/docs
 

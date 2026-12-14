@@ -1,0 +1,18 @@
+
+services:
+  traffic-sign-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: traffic-sign-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_NAME: TrafficSignDetector
+      MODEL_ALIAS: champion
+      MODEL_VERSION: "1"
+      MODEL_PATH: models/champion/best.pt
+      LOG_PATH: logs/predictions.jsonl
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped

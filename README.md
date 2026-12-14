@@ -114,3 +114,17 @@ streamlit run streamlit_app.py
 ```
 
 Aplikasi publik: [Deteksi Rambu Lalu Lintas Indonesia](https://mlops-kelompok-08-q6invb6tbeun2qthhbvmhb.streamlit.app/).
+
+---
+
+## Monitoring & Drift Detection (K6)
+
+Endpoint `GET /metrics` pada FastAPI serving mencatat telemetry latensi (`inference_time_ms`, `latency_ms`), error rate, serta distribusi deteksi dari `logs/predictions.jsonl`.
+
+Jalankan laporan monitoring dan deteksi drift:
+
+```powershell
+python -m src.monitoring.drift_report --mode auto
+```
+
+Hasil laporan tersimpan di `reports/k6/` (`drift_report.json`, `drift_summary.csv`, `drift_report.html`) dan dokumentasi lengkap tersedia di [reports/k6/README.md](reports/k6/README.md).

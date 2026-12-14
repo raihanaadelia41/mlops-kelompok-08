@@ -5,8 +5,8 @@
 
 | Nama | NIM | GitHub |
 |---|---|---|
-| Lidia Natasyah Marpaung | 123450015 | [vaniaclrstaa](https://github.com/vaniaclrstaa) |
-| Vania Claresta | 123450029 | [LidiaNatasyah](https://github.com/LidiaNatasyah) |
+| Lidia Natasyah Marpaung | 123450015 | [LidiaNatasyah](https://github.com/LidiaNatasyah) |
+| Vania Claresta | 123450029 | [vaniaclrstaa](https://github.com/vaniaclrstaa)|
 | Raihana Adelia Putri | 123450041 | [raihanaadelia41](https://github.com/raihanaadelia41) |
 | Iqfina Haula Halika | 123450076 | [iqfinahalika](https://github.com/iqfinahalika) |
 | Arielva Simon Siahaan | 123450105 | [arielvaa](https://github.com/arielvaa) |

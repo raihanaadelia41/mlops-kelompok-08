@@ -2,11 +2,11 @@
 
 ## 1. Gambaran Umum
 
-Tahap K4 mengimplementasikan model Traffic Sign Detection ke dalam REST API menggunakan FastAPI dan Docker. Model yang digunakan adalah model champion hasil tahap sebelumnya.
+Tahap K4 mengimplementasikan model Traffic Sign Detection menjadi REST API menggunakan FastAPI dan Docker. Model yang digunakan adalah model champion hasil tahap sebelumnya.
 
-Layanan menyediakan endpoint untuk memeriksa status API dan melakukan prediksi gambar rambu lalu lintas. Setiap prediksi yang berhasil diproses dicatat dalam file log.
+API menyediakan endpoint untuk memeriksa status layanan dan melakukan deteksi rambu lalu lintas pada gambar. Setiap request prediksi dicatat dalam file log, baik berhasil maupun gagal.
 
-## 2. Arsitektur Serving
+## 2. Teknologi dan Arsitektur
 
 Komponen yang digunakan:
 - FastAPI sebagai REST API.
@@ -14,45 +14,47 @@ Komponen yang digunakan:
 - Ultralytics YOLO untuk inferensi model.
 - Docker untuk containerisasi.
 - Docker Compose untuk menjalankan layanan.
-- JSONL untuk menyimpan log prediksi.
+- JSONL untuk menyimpan log request.
 
-Model yang digunakan:
+Informasi model:
 - Nama: TrafficSignDetector
 - Alias: champion
 - Versi: 1
-- File: models/champion/best.pt
+- File bobot: models/champion/best.pt
 
-Model menggunakan salinan bobot hasil ekspor model champion dari MLflow Registry. Container memuat file bobot tersebut secara langsung.
+File bobot merupakan salinan model champion yang diekspor dari MLflow Registry. Container memuat file bobot tersebut secara langsung.
 
 ## 3. Menjalankan Layanan
 
-Jalankan perintah:
+Build dan jalankan container:
 
     docker compose up --build -d
 
-Memeriksa container:
+Periksa container:
 
     docker ps
 
-Melihat log:
+Lihat log layanan:
 
     docker compose logs -f
 
-Menghentikan layanan:
+Hentikan layanan:
 
     docker compose down
+
+API berjalan pada port 8000.
 
 ## 4. Endpoint API
 
 ### GET /health
 
-Memeriksa status layanan dan informasi model aktif.
+Digunakan untuk memeriksa status layanan dan informasi model aktif.
 
-Contoh:
+Request:
 
     curl http://localhost:8000/health
 
-Respons:
+Contoh respons:
 
     {
       "status": "healthy",
@@ -63,7 +65,7 @@ Respons:
 
 ### POST /predict
 
-Melakukan deteksi objek pada gambar yang dikirim dalam format Base64.
+Digunakan untuk melakukan deteksi objek pada gambar dengan input berformat Base64.
 
 Format input:
 
@@ -89,36 +91,50 @@ Contoh mengirim request:
     -d @request.json
 
 Respons prediksi memuat:
-- Nama model, alias, dan versi.
+- Nama, alias, dan versi model.
 - ID kelas objek.
 - Nama kelas objek.
 - Confidence score.
 - Bounding box.
 - Total deteksi.
 
-Input yang tidak memenuhi validasi Pydantic akan ditolak dengan HTTP 422.
+Kode HTTP yang digunakan:
+- 200: prediksi berhasil.
+- 400: gambar atau Base64 tidak valid.
+- 422: input JSON tidak memenuhi validasi.
+- 500: terjadi kesalahan saat prediksi.
 
-Dokumentasi interaktif tersedia pada:
+Dokumentasi interaktif tersedia melalui:
 
     http://localhost:8000/docs
 
 ## 5. Prediction Logging
 
-Setiap prediksi yang berhasil diproses dicatat dalam format JSON Lines (JSONL).
+Setiap request pada endpoint `/predict` dicatat dalam format JSON Lines (JSONL), baik request berhasil maupun gagal.
 
-Lokasi:
+Lokasi file:
 
     logs/predictions.jsonl
 
 Informasi yang dicatat:
 - Timestamp dalam UTC.
-- SHA256 gambar input.
-- Ukuran file gambar.
-- Dimensi gambar.
-- Hasil prediksi.
+- Status request.
+- HTTP status code.
+- SHA256 gambar input jika tersedia.
+- Ukuran dan dimensi gambar jika berhasil dibaca.
+- Hasil prediksi jika berhasil.
+- Pesan kesalahan jika request gagal.
 - Nama, alias, dan versi model.
 
-Log disimpan menggunakan bind mount Docker Compose sehingga tetap tersedia pada folder proyek setelah container dihentikan.
+Status logging:
+- success: prediksi berhasil (HTTP 200).
+- failed: input JSON tidak valid (HTTP 422).
+- failed: gambar tidak valid (HTTP 400).
+- failed: terjadi kesalahan saat prediksi (HTTP 500).
+
+Data Base64 mentah tidak disimpan dalam log.
+
+File log menggunakan bind mount Docker Compose sehingga tetap tersedia pada folder proyek setelah container dihentikan.
 
 Pemeriksaan log:
 
@@ -132,15 +148,17 @@ Pengujian dilakukan melalui Docker Playground.
 |---|---|
 | Docker image berhasil dibangun | Berhasil |
 | Container berjalan melalui Docker Compose | Berhasil |
-| GET /health | Berhasil |
-| POST /predict dengan gambar uji | Berhasil |
-| Validasi input kosong | Berhasil, HTTP 422 |
-| Prediction logging | Berhasil |
-| Persistensi log melalui volume | Berhasil |
+| GET /health | Berhasil, HTTP 200 |
+| POST /predict dengan gambar uji | Berhasil, HTTP 200 |
+| Input JSON kosong | Berhasil ditolak, HTTP 422 |
+| Base64 tidak valid | Berhasil ditolak, HTTP 400 |
+| Logging prediksi berhasil | Berhasil |
+| Logging request gagal | Berhasil |
+| Persistensi file log | Berhasil |
 
 Gambar sintetis digunakan untuk menguji alur inferensi API. Hasil deteksi kosong pada gambar tersebut tidak digunakan sebagai ukuran performa model.
 
-## 7. Struktur Berkas
+## 7. Struktur Direktori
 
     .
     ├── Dockerfile

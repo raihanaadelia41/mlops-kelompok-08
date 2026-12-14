@@ -1,5 +1,7 @@
 # Implementasi MLOps dengan MLflow pada Pengembangan dan Perbandingan Model YOLOv8 dan YOLO11 untuk Deteksi Rambu Lalu Lintas Indonesia
 
+[![CI/CD Pipeline](https://github.com/raihanaadelia41/mlops-kelompok-08/actions/workflows/ci.yml/badge.svg?branch=lavier)](https://github.com/raihanaadelia41/mlops-kelompok-08/actions/workflows/ci.yml)
+
 ## Nama Kelompok dan Anggota
 **Kelompok:** 8  
 

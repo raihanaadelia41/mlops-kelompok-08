@@ -48,7 +48,7 @@ jobs:
 
       - name: Run automated tests
         run: |
-          pytest -m pytest -v
+          python -m pytest -v
 
       - name: Verify Docker image build
         run: |

@@ -111,4 +111,4 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-URL deployment publik akan ditambahkan pada bagian ini setelah aplikasi selesai diterbitkan.
+Aplikasi publik: [Deteksi Rambu Lalu Lintas Indonesia](https://mlops-kelompok-08-q6invb6tbeun2qthhbvmhb.streamlit.app/).

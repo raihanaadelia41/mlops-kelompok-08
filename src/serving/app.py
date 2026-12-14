@@ -1,5 +1,6 @@
 
 import base64
+import binascii
 import hashlib
 import io
 import json
@@ -7,9 +8,11 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 from ultralytics import YOLO
 
 MODEL_NAME = "TrafficSignDetector"
@@ -43,6 +46,46 @@ def write_log(data):
         file.write(json.dumps(data, ensure_ascii=False) + "\n")
 
 
+def log_request(timestamp, status, input_data=None, output=None, error=None, status_code=None):
+    write_log({
+        "timestamp": timestamp,
+        "status": status,
+        "status_code": status_code,
+        "input": input_data,
+        "output": output,
+        "error": error,
+        "model_name": MODEL_NAME,
+        "model_alias": MODEL_ALIAS,
+        "model_version": MODEL_VERSION
+    })
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    log_request(
+        timestamp=timestamp,
+        status="failed",
+        error="Input JSON tidak valid",
+        status_code=422
+    )
+
+    errors = [
+        {
+            "loc": list(error["loc"]),
+            "msg": error["msg"],
+            "type": error["type"]
+        }
+        for error in exc.errors()
+    ]
+
+    return JSONResponse(
+        status_code=422,
+        content={"detail": errors}
+    )
+
+
 @app.get("/health")
 def health():
     return {
@@ -56,6 +99,7 @@ def health():
 @app.post("/predict")
 def predict(request: PredictionRequest):
     timestamp = datetime.now(timezone.utc).isoformat()
+    image_hash = None
 
     try:
         image_bytes = base64.b64decode(
@@ -63,11 +107,15 @@ def predict(request: PredictionRequest):
             validate=True
         )
 
+        image_hash = hashlib.sha256(image_bytes).hexdigest()
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
-        image_hash = hashlib.sha256(image_bytes).hexdigest()
-        image_size = len(image_bytes)
-        image_width, image_height = image.size
+        input_data = {
+            "sha256": image_hash,
+            "size_bytes": len(image_bytes),
+            "width": image.width,
+            "height": image.height
+        }
 
         results = model.predict(image, verbose=False)
         detections = []
@@ -94,31 +142,38 @@ def predict(request: PredictionRequest):
             "total_detections": len(detections)
         }
 
-        write_log({
-            "timestamp": timestamp,
-            "input": {
-                "sha256": image_hash,
-                "size_bytes": image_size,
-                "width": image_width,
-                "height": image_height
-            },
-            "output": response,
-            "model_name": MODEL_NAME,
-            "model_alias": MODEL_ALIAS,
-            "model_version": MODEL_VERSION
-        })
+        log_request(
+            timestamp=timestamp,
+            status="success",
+            status_code=200,
+            input_data=input_data,
+            output=response
+        )
 
         return response
 
-    except Exception as error:
-        if isinstance(error, HTTPException):
-            raise error
+    except (binascii.Error, UnidentifiedImageError, OSError, ValueError):
+        log_request(
+            timestamp=timestamp,
+            status="failed",
+            status_code=400,
+            input_data={"sha256": image_hash},
+            error="Input gambar tidak valid"
+        )
 
-        if "image" in str(error).lower() or "base64" in str(error).lower():
-            raise HTTPException(
-                status_code=400,
-                detail="Input gambar tidak valid"
-            )
+        raise HTTPException(
+            status_code=400,
+            detail="Input gambar tidak valid"
+        )
+
+    except Exception:
+        log_request(
+            timestamp=timestamp,
+            status="failed",
+            status_code=500,
+            input_data={"sha256": image_hash},
+            error="Terjadi kesalahan saat prediksi"
+        )
 
         raise HTTPException(
             status_code=500,

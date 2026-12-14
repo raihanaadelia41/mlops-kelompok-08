@@ -1,0 +1,11 @@
+{
+  "model": "yolo11n.pt",
+  "dataset_version": "v2",
+  "git_commit": "44693674d3cbbb696b9fafb671c978ef8eb017bf",
+  "metrics": {
+    "precision": 0.5547188924763692,
+    "recall": 0.5239327502413222,
+    "mAP50": 0.5990296606088801,
+    "mAP50_95": 0.5425971804423967
+  }
+}

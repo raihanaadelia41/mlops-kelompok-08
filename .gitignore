@@ -1,29 +1,46 @@
+
 # Python
 __pycache__/
 *.py[cod]
+*.pyc
 .ipynb_checkpoints/
 
 # Virtual environments
 .venv/
 venv/
 
-# Dataset
-data/raw/
-data/processed/
-data/batch_new/
-
-# DVC cache
-.dvc/cache/
-
 # Credentials and secrets
 .env
 *.pem
 *.key
 
+# Dataset
+data/raw/
+data/processed/
+data/batch_new/
+data/raw_download_v3/
+data/processed_v2/
+
+# DVC cache
+.dvc/cache/
+
 # Experiment outputs
 runs/
 wandb/
 mlruns/
+
+# MLflow database
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# Model weights
+*.pt
+
+# K2 temporary outputs
+reports/k2/training/
+reports/k2/validation/
+reports/k2/runtime_data.yaml
 
 # Temporary files
 *.log

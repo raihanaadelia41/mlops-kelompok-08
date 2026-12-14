@@ -99,3 +99,16 @@ Di antara model yang lolos kriteria tersebut, pemilihan dilakukan berdasarkan ko
 - FPS (Frames Per Second), apabila pengujian video dilakukan
 
 ---
+
+## Aplikasi Deteksi Rambu (K4)
+
+Aplikasi Streamlit menggunakan model champion YOLOv8s dari tahap K3 (`models/champion/best.pt`). Pengguna dapat mengunggah gambar dan melihat hasil prediksi berupa gambar dengan bounding box, nama kelas, confidence, koordinat bounding box, serta jumlah deteksi.
+
+Jalankan aplikasi secara lokal:
+
+```powershell
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+URL deployment publik akan ditambahkan pada bagian ini setelah aplikasi selesai diterbitkan.

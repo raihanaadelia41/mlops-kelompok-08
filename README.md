@@ -37,14 +37,11 @@ Project ini mengembangkan dan membandingkan model YOLOv8 dan YOLOv11 untuk mende
 ## Dataset dan Rencana Simulasi Data Baru
 ### Sumber Dataset
 Dataset utama yang digunakan adalah **Traffic Sign in Indonesia Detection** yang dipublikasikan oleh Putri Mawaring Wening melalui Roboflow Universe.
-- **Sumber:** Roboflow Universe
-- **URL:** https://universe.roboflow.com/putri-mawaring-wening-lwwcx/traffic-sign-in-indonesia-detection
-- **Task:** Object Detection
-- **Jumlah gambar original:** 4.649 gambar
-- **Jumlah kelas:** 30 kelas rambu lalu lintas
-- **Lisensi:** CC BY 4.0
-- **Format anotasi:** YOLO, COCO JSON, Pascal VOC, dan format lainnya
-- **Dataset version:** Version 3 (8 Juni 2023)
+- **Sumber:** Roboflow Universe ([Putri Mawaring Wening](https://universe.roboflow.com/putri-mawaring-wening-lwwcx/traffic-sign-in-indonesia-detection))
+- **Versi & Lisensi:** Version 3 (8 Juni 2023) · CC BY 4.0
+- **Task & Format:** Object Detection · Anotasi format YOLO (`640 × 640` piksel)
+- **Ukuran Dataset Sumber (v3):** 4.649 citra original → 11.157 citra setelah *auto-orient*, *resize* `640 × 640`, dan augmentasi (*brightness*, *blur*, *noise*)
+- **Jumlah Kelas:** 30 kelas rambu lalu lintas Indonesia
 
 ### Daftar 30 Kelas Rambu
 - **Rambu Larangan:** Dilarang Belok Kanan, Dilarang Berhenti, Dilarang Berjalan Terus, Dilarang Masuk, Dilarang Mendahului, Dilarang Parkir, Dilarang Putar Balik, Larangan Kecepatan - 30km-jam, Larangan Kecepatan - 40km-jam, Larangan Kendaraan MST - 10 Ton.

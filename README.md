@@ -83,6 +83,90 @@ Pipeline MLOps pada proyek ini mengintegrasikan seluruh siklus pengembangan mode
 | **K6** | Monitoring & Drift Detection | `src/monitoring/drift_report.py`, `GET /metrics` (PSI, KS, JSD, SLA) | [reports/k6/README.md](reports/k6/README.md), `reports/k6/` |
 | **K7** | Retraining dengan Batch Baru & Registry | Retrain 13 runs (`train` 284 + `batch_new` 91 = 375 citra), update `@champion` (v3, mAP50-95 `0.7970`) & `@challenger` (v4, mAP50-95 `0.7785`) | [reports/k7/README.md](reports/k7/README.md), `reports/k7/` |
 
+## Cara Menjalankan Proyek dari Nol
+### 1. Clone Repository
+```powershell
+git clone -b lavier https://github.com/raihanaadelia41/mlops-kelompok-08.git
+cd mlops-kelompok-08
+```
+
+### 2. Siapkan Virtual Environment Python
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+```
+
+- **Untuk menjalankan aplikasi Streamlit:**
+  ```powershell
+  pip install -r requirements.txt
+  ```
+- **Untuk menjalankan FastAPI serving lokal & automated tests:**
+  ```powershell
+  pip install -r requirements-serving.txt pytest httpx ruff
+  ```
+
+### 3. Tarik Dataset dengan DVC (`dvc pull`)
+Dataset terversi (`data/processed_v2`) dikelola menggunakan DVC (`data/processed_v2.dvc`) dengan remote lokal `../../dvc-storage` (lihat `.dvc/config`):
+
+```powershell
+dvc pull
+```
+
+> **Catatan:** Jika remote `../../dvc-storage` tidak tersedia secara lokal, unduh folder `processed_v2` ke direktori `data/processed_v2`, lalu validasi struktur dataset dengan:
+> ```powershell
+> python -m src.data.validate --dataset-dir data/processed_v2 --report-dir reports/k1 --expected-classes 30
+> ```
+
+### 4. Jalankan API Serving dengan Docker Compose (`K4`)
+Pastikan Docker Desktop sudah berjalan, lalu build dan jalankan container:
+
+```powershell
+docker compose up --build -d
+```
+
+Verifikasi layanan API di port `8000`:
+- Health check: `http://localhost:8000/health`
+- Swagger UI: `http://localhost:8000/docs`
+- Live telemetry metrics: `http://localhost:8000/metrics`
+
+Contoh uji endpoint `/health`:
+```powershell
+curl http://localhost:8000/health
+```
+
+Menghentikan container:
+```powershell
+docker compose down
+```
+
+### 5. Jalankan Aplikasi Web Streamlit (Opsional)
+```powershell
+streamlit run streamlit_app.py
+```
+
+### 6. Jalankan Monitoring & Drift Report (`K6`)
+```powershell
+python -m src.monitoring.drift_report --mode auto
+```
+Atau jalankan evaluasi eksplisit pada `train` vs `batch_new`:
+```powershell
+python -m src.monitoring.drift_report --mode dataset --reference-split train --target-split batch_new --run-inference
+```
+Hasil laporan tersimpan di `reports/k6/` (`drift_report.json`, `drift_summary.csv`, `drift_report.html`).
+
+### 7. Jalankan Lint & Automated Testing (`K5`)
+```powershell
+ruff check src tests streamlit_app.py --select E9,F63,F7,F82
+python -m pytest -v
+```
+
+### 8. Buka MLflow UI (Opsional)
+```powershell
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+Akses di browser melalui `http://127.0.0.1:5000`.
+
 ### Rencana Persiapan Data
 Tahapan persiapan dataset yang direncanakan:
 1. Mengunduh dataset dari Roboflow Universe menggunakan format YOLO.

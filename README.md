@@ -46,7 +46,22 @@ Dataset utama yang digunakan adalah **Traffic Sign in Indonesia Detection** yang
 - **Format anotasi:** YOLO, COCO JSON, Pascal VOC, dan format lainnya
 - **Dataset version:** Version 3 (8 Juni 2023)
 
-Kelas yang tersedia mencakup berbagai jenis rambu, antara lain larangan parkir, larangan berhenti, larangan masuk, larangan mendahului, larangan putar balik, rambu peringatan, rambu persimpangan, penyeberangan, lampu lalu lintas, jalur sepeda, tempat parkir, rumah sakit, SPBU, serta berbagai rambu perintah dan petunjuk.
+### Daftar 30 Kelas Rambu
+- **Rambu Larangan:** Dilarang Belok Kanan, Dilarang Berhenti, Dilarang Berjalan Terus, Dilarang Masuk, Dilarang Mendahului, Dilarang Parkir, Dilarang Putar Balik, Larangan Kecepatan - 30km-jam, Larangan Kecepatan - 40km-jam, Larangan Kendaraan MST - 10 Ton.
+- **Rambu Peringatan:** Banyak Anak-Anak, Hati-Hati, Jalur Penyebrangan, Lampu Lalu Lintas, Persimpangan 3 Prioritas, Persimpangan 3 Sisi Kanan Prioritas, Persimpangan 3 Sisi Kiri Prioritas, Persimpangan Empat.
+- **Rambu Perintah:** Perintah Ikuti Bundaran, Perintah Jalur Sepeda, Perintah Lajur Kiri, Perintah Pilih Satu Jalur.
+- **Rambu Petunjuk:** Balai Pertolongan Pertama, Gereja, Masjid, Pemberhentian Bus, Putar Balik, Rumah Sakit, SPBU, Tempat Parkir.
+
+### Pembagian Dataset Pipeline (`data/processed_v2`)
+Untuk kebutuhan eksperimen dan simulasi operasional MLOps, dipilih subset deterministik sebanyak **500 citra aktual** (berdasarkan 500 *source group*, `random_state = 42`) menggunakan metode *multilabel stratification* agar representasi 30 kelas tetap terjaga di setiap subset, lalu dikelola dengan **DVC** (`data/processed_v2.dvc`):
+
+| Subset | Jumlah Gambar | Jumlah Anotasi | Status Validasi | Peran dalam Pipeline |
+|---|---:|---:|---|---|
+| `train` | 284 | 297 | `VALID` | Training model (K2) & baseline referensi drift (K6) |
+| `valid` | 86 | 89 | `VALID` | Validasi perbandingan arsitektur & tuning Optuna (K2) |
+| `test` | 39 | 42 | `VALID` | Evaluasi akhir performa model |
+| `batch_new` | 91 | 94 | `VALID` | Simulasi data baru untuk monitoring drift & evaluasi lanjutan (K6–K7) |
+| **Total** | **500** | **522** | **`VALID`** | - |
 
 ### Informasi Dataset Version 3
 Dataset original berjumlah 4.649 gambar, sedangkan versi 3 berjumlah 11.157 gambar setelah proses preprocessing dan augmentasi. Preprocessing yang diterapkan mencakup auto-orient dan resize menjadi 640 × 640 piksel. Augmentasi mencakup variasi brightness, blur, dan noise.
@@ -54,21 +69,19 @@ Dataset original berjumlah 4.649 gambar, sedangkan versi 3 berjumlah 11.157 gamb
 ## Arsitektur Pipeline MLOps (K1–K7)
 
 Pipeline MLOps pada proyek ini mengintegrasikan seluruh siklus pengembangan model dari pengelolaan dataset, eksperimen, serving, CI/CD, pemantauan drift, hingga evaluasi lanjutan dan retraining:
-<img width="2188" height="2828" alt="diagram arsitektur" src="https://github.com/user-attachments/assets/0d1ef31b-af5c-4419-8d23-b115ea429d89" />
-
+<img width="2552" height="1535" alt="pipeline_architecture" src="https://github.com/user-attachments/assets/41f701d9-1db9-494e-b873-c4813dbf65f3" />
 
 ### Ringkasan Tahapan Pipeline (K1–K7)
 
 | Tahap | Fokus | Komponen Utama | Dokumentasi / Output |
 |---|---|---|---|
 | **K1** | Data Versioning & Validation | `build_dataset.py`, `src/data/validate.py`, DVC | `reports/k1/`, `data/processed_v2.dvc` |
-| **K2** | Experiment Tracking & Tuning | `src/experiments/*`, Ultralytics, Optuna, MLflow | [reports/k2/README.md](reports/k2/README.md), `mlflow.db` |
-| **K3** | Model Registry | `src/experiments/register_models.py`, alias `@champion` | [reports/k3/README.md](reports/k3/README.md), `models/champion/best.pt` |
+| **K2** | Experiment Tracking & Tuning | `src/experiments/*`, Ultralytics, Optuna, MLflow (13 runs, 284 train) | [reports/k2/README.md](reports/k2/README.md), `mlflow.db` |
+| **K3** | Model Registry | `src/experiments/register_models.py`, alias `@champion` (v1) & `@challenger` (v2) | [reports/k3/README.md](reports/k3/README.md), `models/champion/best.pt` |
 | **K4** | Serving & Containerization | `src/serving/app.py`, `Dockerfile`, `docker-compose.yml`, `streamlit_app.py` | [reports/k4/README.md](reports/k4/README.md), `logs/predictions.jsonl` |
 | **K5** | CI/CD & Automated Testing | `.github/workflows/ci.yml`, `tests/*`, `ruff`, `pytest` | [reports/k5/README.md](reports/k5/README.md) |
 | **K6** | Monitoring & Drift Detection | `src/monitoring/drift_report.py`, `GET /metrics` (PSI, KS, JSD, SLA) | [reports/k6/README.md](reports/k6/README.md), `reports/k6/` |
-| **K7** | Evaluasi Lanjutan & Retraining | Evaluasi test/external set, retraining pemicu drift, update alias `@champion` | Terhubung ke `K2` & `K3` (evaluasi lanjutan) |
-
+| **K7** | Retraining dengan Batch Baru & Registry | Retrain 13 runs (`train` 284 + `batch_new` 91 = 375 citra), update `@champion` (v3, mAP50-95 `0.7970`) & `@challenger` (v4, mAP50-95 `0.7785`) | [reports/k7/README.md](reports/k7/README.md), `reports/k7/` |
 
 ### Rencana Persiapan Data
 Tahapan persiapan dataset yang direncanakan:

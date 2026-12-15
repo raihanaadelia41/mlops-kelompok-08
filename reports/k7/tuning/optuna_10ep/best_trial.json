@@ -1,0 +1,13 @@
+{
+  "best_trial": 3,
+  "best_value_mAP50_95": 0.7785227148440744,
+  "best_parameters": {
+    "lr0": 0.003027182927734625,
+    "momentum": 0.9349687093355254,
+    "weight_decay": 0.00010485387725194633,
+    "warmup_epochs": 1.9398197043239886
+  },
+  "completed_trials": 3,
+  "epochs_per_trial": 10,
+  "study_name": "YOLOv8s-Hyperparameter-Tuning-10ep-K7"
+}

@@ -1,13 +1,13 @@
 
 project:
   name: traffic-sign-indonesia-mlops
-  stage: K2-experiment-tracking
+  stage: K7-retraining
 
 dataset:
   version: v2
   config: configs/k2_data.yaml
   manifest: data/processed_v2/manifest.json
-  batch_new_excluded: true
+  batch_new_excluded: false
 
 experiment:
   tracking_uri: sqlite:///mlflow.db
@@ -42,6 +42,6 @@ evaluation:
     - F1_curve.png
 
 output:
-  directory: reports/k2
+  directory: reports/k7
   save_plots: true
   save_metrics: true

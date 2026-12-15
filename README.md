@@ -54,37 +54,8 @@ Dataset original berjumlah 4.649 gambar, sedangkan versi 3 berjumlah 11.157 gamb
 ## Arsitektur Pipeline MLOps (K1–K7)
 
 Pipeline MLOps pada proyek ini mengintegrasikan seluruh siklus pengembangan model dari pengelolaan dataset, eksperimen, serving, CI/CD, pemantauan drift, hingga evaluasi lanjutan dan retraining:
+<img width="2188" height="2828" alt="diagram arsitektur" src="https://github.com/user-attachments/assets/0d1ef31b-af5c-4419-8d23-b115ea429d89" />
 
-```mermaid
-flowchart TD
-    A["Roboflow Dataset v3"] --> B["K1: Sampling & Validasi Data - build_dataset.py, validate.py"]
-    B --> C["DVC & Artefak Data - data/processed_v2.dvc, reports/k1/"]
-
-    C -->|"train 284 & valid 86"| D["K2: Training & Tuning - YOLOv8n, YOLOv8s, YOLO11n, Optuna"]
-    D --> E["MLflow Experiment Tracking - mlflow.db, reports/k2/"]
-
-    E --> F["K3: Model Registry - TrafficSignDetector (@champion / @challenger)"]
-    F --> G["Export Champion Weights - models/champion/best.pt"]
-
-    G --> H["K4: FastAPI Serving & Docker - src/serving/app.py, docker-compose.yml"]
-    G --> I["K4: Streamlit Web Demo - streamlit_app.py"]
-
-    H --> J["Prediction Logs - logs/predictions.jsonl"]
-    C -->|"batch_new 91"| K["K6: Monitoring & Drift Detection - src/monitoring/drift_report.py"]
-    J --> K
-    H -->|"GET /metrics"| K
-
-    K --> L["Laporan Drift & SLA - reports/k6/ (JSON, CSV, HTML)"]
-    L --> M{"Drift / SLA Breach?"}
-    M -->|"Normal (Healthy)"| H
-    M -->|"Ya (Trigger K7)"| Q["K7: Evaluasi Lanjutan, Retraining & Promosi Model"]
-    C -->|"test 39 & data baru"| Q
-    Q -->|"Retrain & Evaluasi Ulang"| D
-    Q -->|"Promote Champion Baru"| F
-
-    N["Git Push / Pull Request"] --> O["K5: CI/CD GitHub Actions - Ruff Lint, Pytest, Docker Build"]
-    O -->|"Push ke lavier"| P["Push Image ke GHCR"]
-```
 
 ### Ringkasan Tahapan Pipeline (K1–K7)
 

@@ -1,0 +1,11 @@
+{
+  "best_trial": 4,
+  "best_value_mAP50_95": 0.6431951640911573,
+  "best_parameters": {
+    "lr0": 0.006053448468001087,
+    "momentum": 0.8754806932813931,
+    "weight_decay": 0.0001519934830130982,
+    "warmup_epochs": 0.36680901970686763
+  },
+  "completed_trials": 7
+}

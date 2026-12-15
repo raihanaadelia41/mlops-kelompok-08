@@ -54,10 +54,10 @@ Untuk kebutuhan eksperimen dan simulasi operasional MLOps, dipilih subset determ
 
 | Subset | Jumlah Gambar | Jumlah Anotasi | Status Validasi | Peran dalam Pipeline |
 |---|---:|---:|---|---|
-| `train` | 284 | 297 | `VALID` | Training model (K2) & baseline referensi drift (K6) |
-| `valid` | 86 | 89 | `VALID` | Validasi perbandingan arsitektur & tuning Optuna (K2) |
-| `test` | 39 | 42 | `VALID` | Evaluasi akhir performa model |
-| `batch_new` | 91 | 94 | `VALID` | Simulasi data baru untuk monitoring drift & evaluasi lanjutan (K6–K7) |
+| train | 284 | 297 | `VALID` | Training model (K2) & baseline referensi drift (K6) |
+| valid | 86 | 89 | `VALID` | Validasi perbandingan arsitektur & tuning Optuna (K2) |
+| test | 39 | 42 | `VALID` | Evaluasi akhir performa model |
+| batch_new | 91 | 94 | `VALID` | Simulasi data baru untuk monitoring drift & evaluasi lanjutan (K6–K7) |
 | **Total** | **500** | **522** | **`VALID`** | - |
 
 ### Informasi Dataset Version 3

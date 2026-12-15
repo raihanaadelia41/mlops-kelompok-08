@@ -51,6 +51,54 @@ Kelas yang tersedia mencakup berbagai jenis rambu, antara lain larangan parkir, 
 ### Informasi Dataset Version 3
 Dataset original berjumlah 4.649 gambar, sedangkan versi 3 berjumlah 11.157 gambar setelah proses preprocessing dan augmentasi. Preprocessing yang diterapkan mencakup auto-orient dan resize menjadi 640 × 640 piksel. Augmentasi mencakup variasi brightness, blur, dan noise.
 
+## Arsitektur Pipeline MLOps (K1–K7)
+
+Pipeline MLOps pada proyek ini mengintegrasikan seluruh siklus pengembangan model dari pengelolaan dataset, eksperimen, serving, CI/CD, pemantauan drift, hingga evaluasi lanjutan dan retraining:
+
+```mermaid
+flowchart TD
+    A["Roboflow Dataset v3"] --> B["K1: Sampling & Validasi Data - build_dataset.py, validate.py"]
+    B --> C["DVC & Artefak Data - data/processed_v2.dvc, reports/k1/"]
+
+    C -->|"train 284 & valid 86"| D["K2: Training & Tuning - YOLOv8n, YOLOv8s, YOLO11n, Optuna"]
+    D --> E["MLflow Experiment Tracking - mlflow.db, reports/k2/"]
+
+    E --> F["K3: Model Registry - TrafficSignDetector (@champion / @challenger)"]
+    F --> G["Export Champion Weights - models/champion/best.pt"]
+
+    G --> H["K4: FastAPI Serving & Docker - src/serving/app.py, docker-compose.yml"]
+    G --> I["K4: Streamlit Web Demo - streamlit_app.py"]
+
+    H --> J["Prediction Logs - logs/predictions.jsonl"]
+    C -->|"batch_new 91"| K["K6: Monitoring & Drift Detection - src/monitoring/drift_report.py"]
+    J --> K
+    H -->|"GET /metrics"| K
+
+    K --> L["Laporan Drift & SLA - reports/k6/ (JSON, CSV, HTML)"]
+    L --> M{"Drift / SLA Breach?"}
+    M -->|"Normal (Healthy)"| H
+    M -->|"Ya (Trigger K7)"| Q["K7: Evaluasi Lanjutan, Retraining & Promosi Model"]
+    C -->|"test 39 & data baru"| Q
+    Q -->|"Retrain & Evaluasi Ulang"| D
+    Q -->|"Promote Champion Baru"| F
+
+    N["Git Push / Pull Request"] --> O["K5: CI/CD GitHub Actions - Ruff Lint, Pytest, Docker Build"]
+    O -->|"Push ke lavier"| P["Push Image ke GHCR"]
+```
+
+### Ringkasan Tahapan Pipeline (K1–K7)
+
+| Tahap | Fokus | Komponen Utama | Dokumentasi / Output |
+|---|---|---|---|
+| **K1** | Data Versioning & Validation | `build_dataset.py`, `src/data/validate.py`, DVC | `reports/k1/`, `data/processed_v2.dvc` |
+| **K2** | Experiment Tracking & Tuning | `src/experiments/*`, Ultralytics, Optuna, MLflow | [reports/k2/README.md](reports/k2/README.md), `mlflow.db` |
+| **K3** | Model Registry | `src/experiments/register_models.py`, alias `@champion` | [reports/k3/README.md](reports/k3/README.md), `models/champion/best.pt` |
+| **K4** | Serving & Containerization | `src/serving/app.py`, `Dockerfile`, `docker-compose.yml`, `streamlit_app.py` | [reports/k4/README.md](reports/k4/README.md), `logs/predictions.jsonl` |
+| **K5** | CI/CD & Automated Testing | `.github/workflows/ci.yml`, `tests/*`, `ruff`, `pytest` | [reports/k5/README.md](reports/k5/README.md) |
+| **K6** | Monitoring & Drift Detection | `src/monitoring/drift_report.py`, `GET /metrics` (PSI, KS, JSD, SLA) | [reports/k6/README.md](reports/k6/README.md), `reports/k6/` |
+| **K7** | Evaluasi Lanjutan & Retraining | Evaluasi test/external set, retraining pemicu drift, update alias `@champion` | Terhubung ke `K2` & `K3` (evaluasi lanjutan) |
+
+
 ### Rencana Persiapan Data
 Tahapan persiapan dataset yang direncanakan:
 1. Mengunduh dataset dari Roboflow Universe menggunakan format YOLO.

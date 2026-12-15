@@ -24,7 +24,7 @@ def load_model():
 
 
 st.title("Deteksi Rambu Lalu Lintas Indonesia")
-st.caption("Model champion YOLOv8s dari tahap K3 · bobot: models/champion/best.pt")
+st.caption("Model champion YOLOv8s dari tahap K7 · bobot: models/champion/best.pt")
 
 uploaded_file = st.file_uploader(
     "Unggah gambar rambu lalu lintas",

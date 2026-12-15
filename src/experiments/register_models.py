@@ -13,11 +13,11 @@ MODEL_NAME = "TrafficSignDetector"
 
 MODELS = {
     "champion": {
-        "run_id": "be55141a544445a7b559111dd774082a",
+        "run_id": "702dfb92a51d4072a26f3d12dfc2f24a",
         "artifact_path": "model/best.pt",
     },
     "challenger": {
-        "run_id": "c85c56fa25fc49c89e9ee8e53815b87b",
+        "run_id": "9ec1bda9ec1d47a8b0406ae2ce2059a8",
         "artifact_path": "weights/best.pt",
     },
 }

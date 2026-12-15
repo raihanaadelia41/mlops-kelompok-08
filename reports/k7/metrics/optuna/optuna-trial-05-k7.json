@@ -1,0 +1,18 @@
+{
+  "trial": 5,
+  "model": "yolov8s.pt",
+  "parameters": {
+    "lr0": 0.0012439367209907215,
+    "momentum": 0.9129707717958685,
+    "weight_decay": 0.0002703616066662003,
+    "warmup_epochs": 0.5824582803960838
+  },
+  "metrics": {
+    "precision": 0.26099270142553127,
+    "recall": 0.48409329407823865,
+    "mAP50": 0.39645709171674653,
+    "mAP50_95": 0.3626760200059092
+  },
+  "git_commit": "ce53ccbcfc5fc5434c26080339e71e6b2478295a",
+  "dataset_version": "v2"
+}

@@ -5,13 +5,14 @@
 ## Nama Kelompok dan Anggota
 **Kelompok:** 8  
 
-| Nama | NIM | GitHub |
-|---|---|---|
-| Lidia Natasyah Marpaung | 123450015 | [LidiaNatasyah](https://github.com/LidiaNatasyah) |
-| Vania Claresta | 123450029 | [vaniaclrstaa](https://github.com/vaniaclrstaa)|
-| Raihana Adelia Putri | 123450041 | [raihanaadelia41](https://github.com/raihanaadelia41) |
-| Iqfina Haula Halika | 123450076 | [iqfinahalika](https://github.com/iqfinahalika) |
-| Arielva Simon Siahaan | 123450105 | [arielvaa](https://github.com/arielvaa) |
+| Nama | NIM | GitHub | Pembagian Tugas |
+|---|---|---|---|
+| Lidia Natasyah Marpaung | 123450015 | [LidiaNatasyah](https://github.com/LidiaNatasyah) | **K2 (Dokumentasi), K3 & K7:** Ringkasan eksperimen K2, MLflow Model Registry (`@champion`/`@challenger`), retraining K7, pembaruan bobot champion, dan `MODEL_CARD.md` |
+| Vania Claresta | 123450029 | [vaniaclrstaa](https://github.com/vaniaclrstaa) | **K4 (Serving & Containerisasi):** FastAPI serving (`src/serving/app.py`), logging JSONL, `Dockerfile`, `docker-compose.yml`, aplikasi `streamlit_app.py`, dan `reports/k4/` |
+| Raihana Adelia Putri | 123450041 | [raihanaadelia41](https://github.com/raihanaadelia41) | **K5 (CI/CD & Testing) & Deployment:** Inisiasi repo, deployment Streamlit Cloud, workflow GitHub Actions (`.github/workflows/ci.yml`), CD ke GHCR, unit tests (`tests/`), badge README, dan `reports/k5/` |
+| Iqfina Haula Halika | 123450076 | [iqfinahalika](https://github.com/iqfinahalika) | **K6 (Monitoring & Drift) & Dokumentasi README:** Deteksi drift (`src/monitoring/drift_report.py`), metrik & laporan `reports/k6/`, serta penyusunan/pembaruan `README.md` |
+| Arielva Simon Siahaan | 123450105 | [arielvaa](https://github.com/arielvaa) | **K1 & K2 (Data & Experiment Tracking):** Persiapan & validasi dataset (`build_dataset.py`, DVC), tracking dataset & 13 eksperimen training/Optuna di MLflow (`src/experiments/`) |
+
 
 ---
 ## Latar Belakang
@@ -138,9 +139,14 @@ docker compose down
 ```
 
 ### 5. Jalankan Aplikasi Web Streamlit (Opsional)
-```powershell
-streamlit run streamlit_app.py
-```
+Demo web interaktif untuk mengunggah gambar dan melihat hasil deteksi rambu lalu lintas Indonesia beserta bounding box, nama kelas, confidence, dan koordinatnya:
+
+- **Aplikasi Publik:** [Deteksi Rambu Lalu Lintas Indonesia](https://mlops-kelompok-08-q6invb6tbeun2qthhbvmhb.streamlit.app/)
+- **Jalankan Lokal:**
+  ```powershell
+  pip install -r requirements.txt
+  streamlit run streamlit_app.py
+  ```
 
 ### 6. Jalankan Monitoring & Drift Report (`K6`)
 ```powershell
@@ -179,7 +185,6 @@ Data baru akan digunakan sebagai **external test dataset** untuk mengukur kemamp
 Selain pengumpulan gambar nyata, augmentasi data seperti perubahan brightness, contrast, blur, noise, rotasi terbatas, dan transformasi perspektif dapat digunakan pada data training untuk mensimulasikan variasi kondisi pengambilan gambar. Augmentasi tidak dilakukan pada data test.
 
 ---
-
 ## Metrik Evaluasi Utama dan Ambang Minimum Promosi Model
 
 Evaluasi dilakukan pada YOLOv8 dan YOLOv11 menggunakan dataset test yang sama. Metrik utama meliputi precision, recall, mAP@0.5, mAP@0.5:0.95, serta efisiensi komputasi.
@@ -214,3 +219,46 @@ Di antara model yang lolos kriteria tersebut, pemilihan dilakukan berdasarkan ko
 - FPS (Frames Per Second), apabila pengujian video dilakukan
 
 ---
+## MLflow Experiment Tracking & Model Registry
+
+Seluruh eksperimen (30 runs pada `K2-Experiment-Tracking` dan tracking dataset pada `K1-Data-Versioning` / `K1-Data-Versioning-v2`) serta registrasi model dicatat pada `mlflow.db`.
+
+- **Serving Alias URI:** `models:/TrafficSignDetector@champion`
+- **Champion (`@champion`):** Version 3 — YOLOv8s Architecture K7 (Run ID: `702dfb92a51d4072a26f3d12dfc2f24a`)
+- **Challenger (`@challenger`):** Version 4 — YOLOv8s Optuna 10ep Trial 03 K7 (Run ID: `9ec1bda9ec1d47a8b0406ae2ce2059a8`)
+- **Akses UI Lokal:** Jalankan `mlflow ui --backend-store-uri sqlite:///mlflow.db --workers 1` lalu buka `http://127.0.0.1:5000`
+
+### Screenshot MLflow UI
+
+**Experiment Runs (`K2-Experiment-Tracking`):**  
+![MLflow Experiment Tracking](reports/k7/Experiment-Tracking.png)
+
+**Model Registry (`TrafficSignDetector`):**  
+![MLflow Model Registry](reports/k7/TrafficSignDetector.png)
+
+---
+
+## Hasil Evaluasi Model: v1 (K2) vs v2 (K7)
+
+Evaluasi dilakukan pada *validation set* yang sama (86 citra, 30 kelas) dengan metrik utama `mAP50-95`. Penambahan 91 citra `batch_new` pada tahap K7 (total 375 citra latih) meningkatkan performa hampir seluruh kandidat model dibanding versi awal K2 (284 citra latih).
+
+### Perbandingan Konfigurasi & Model Terpilih
+
+| Aspek | Versi 1 (K2 / K3) | Versi 2 (K7) |
+|---|---|---|
+| **Data Training** | 284 citra (`train`) | 375 citra (`train` + `batch_new`) |
+| **Data Validation / Test** | 86 / 39 citra | 86 / 39 citra |
+| **Champion (`@champion`)** | YOLOv8s Architecture (Registry v1) | YOLOv8s Architecture (Registry v3) |
+| **Challenger (`@challenger`)** | YOLOv8s Optuna 10ep Trial 03 (Registry v2) | YOLOv8s Optuna 10ep Trial 03 (Registry v4) |
+
+### Perbandingan Metrik Model Utama (v1 vs v2)
+
+| Model / Kandidat | Status | Precision (v1 → v2) | Recall (v1 → v2) | mAP50 (v1 → v2) | mAP50-95 (v1 → v2) | Selisih mAP50-95 |
+|---|---|---:|---:|---:|---:|---:|
+| **YOLOv8s Architecture** | `@champion` | 0.7094 → **0.7556** | 0.7036 → **0.7752** | 0.8312 → **0.8690** | 0.7705 → **0.7970** | **+0.0265** |
+| **YOLOv8s Optuna 10ep Trial 03** | `@challenger` | 0.6260 → **0.7501** | 0.7281 → **0.7725** | 0.7872 → **0.8474** | 0.7299 → **0.7785** | **+0.0486** |
+| **Baseline YOLOv8n** | Kandidat | 0.4774 → 0.5995 | 0.5423 → 0.6122 | 0.5758 → 0.7117 | 0.5049 → 0.6427 | +0.1378 |
+| **YOLO11n Architecture** | Kandidat | 0.5547 → 0.5161 | 0.5239 → 0.6890 | 0.5990 → 0.6925 | 0.5426 → 0.6058 | +0.0632 |
+| **YOLOv8s Optuna 5ep Trial 04** | Terbaik 5ep | 0.5146 → 0.5552 | 0.5487 → 0.6709 | 0.6129 → 0.6931 | 0.5709 → 0.6432 | +0.0723 |
+
+> **Ringkasan:** Model `champion` YOLOv8s v2 (`Registry v3`) melampaui seluruh ambang minimum metrik pada validation set (`Precision ≥ 0.70`, `Recall ≥ 0.70`, `mAP@0.5 ≥ 0.75`, `mAP@0.5:0.95 ≥ 0.45`) dan dipromosikan ke `models/champion/best.pt`. Detail lengkap perbandingan seluruh 13 run tersedia di [reports/k7/README.md](reports/k7/README.md).

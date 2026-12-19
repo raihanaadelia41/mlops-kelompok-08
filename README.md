@@ -14,6 +14,15 @@
 | Arielva Simon Siahaan | 123450105 | [arielvaa](https://github.com/arielvaa) | **K1 & K2 (Data & Experiment Tracking):** Persiapan & validasi dataset (`build_dataset.py`, DVC), tracking dataset & 13 eksperimen training/Optuna di MLflow (`src/experiments/`) |
 
 
+## Dokumentasi dan Hasil Proyek
+
+| Dokumen | Tautan |
+|---|---|
+| Laporan Akhir | [Laporan.pdf](Laporan.pdf) |
+| Slide Presentasi | [Slide.pdf](Slide.pdf) |
+| Video Demo | [Google Drive](https://drive.google.com/drive/folders/1aGPmb4ijDPhOlFtBGBh-YLToCaYw3vJa?usp=sharing) |
+| Lembar Kontribusi | [README.md](README.md) |
+
 ---
 ## Latar Belakang
 Rambu lalu lintas merupakan salah satu sarana untuk memberikan informasi, peringatan, perintah, dan larangan kepada pengguna jalan. Pemahaman terhadap rambu lalu lintas diperlukan agar pengguna jalan dapat mengambil keputusan yang sesuai dengan kondisi jalan dan peraturan yang berlaku.
